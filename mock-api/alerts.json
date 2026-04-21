@@ -1,0 +1,122 @@
+[
+  {
+    "id": "a1",
+    "type": "flood",
+    "title": "Waterlogging Alert",
+    "message": "Heavy waterlogging reported near Rasulgarh Square. Commuters advised to use alternate routes via Nandankanan Road.",
+    "severity": "warning",
+    "timestamp": "2026-04-21T14:30:00",
+    "location": "Rasulgarh Square",
+    "active": true
+  },
+  {
+    "id": "a2",
+    "type": "accident",
+    "title": "Road Accident - Jaydev Vihar",
+    "message": "Multi-vehicle collision reported at Jaydev Vihar flyover. Emergency services dispatched. Expect delays of 30-45 minutes.",
+    "severity": "critical",
+    "timestamp": "2026-04-21T16:45:00",
+    "location": "Jaydev Vihar Flyover",
+    "active": true
+  },
+  {
+    "id": "a3",
+    "type": "roadClosure",
+    "title": "Road Closure - Janpath",
+    "message": "Janpath road between Master Canteen and Rajmahal Square closed for maintenance until 22nd April.",
+    "severity": "info",
+    "timestamp": "2026-04-21T08:00:00",
+    "location": "Janpath",
+    "active": true
+  },
+  {
+    "id": "a4",
+    "type": "powerOutage",
+    "title": "Scheduled Power Outage",
+    "message": "CESU scheduled maintenance: Power outage in Sahid Nagar and Satya Nagar areas from 10:00 AM to 2:00 PM tomorrow.",
+    "severity": "info",
+    "timestamp": "2026-04-21T18:00:00",
+    "location": "Sahid Nagar, Satya Nagar",
+    "active": true
+  },
+  {
+    "id": "a5",
+    "type": "announcement",
+    "title": "BMC Drive Against Illegal Parking",
+    "message": "Bhubaneswar Municipal Corporation will conduct towing operations in no-parking zones across the city starting tomorrow.",
+    "severity": "info",
+    "timestamp": "2026-04-21T12:00:00",
+    "location": "City-wide",
+    "active": true
+  },
+  {
+    "id": "a6",
+    "type": "flood",
+    "title": "Cyclone Watch Advisory",
+    "message": "IMD has issued a cyclone watch for coastal Odisha. Bhubaneswar residents advised to stay updated and prepare emergency kits.",
+    "severity": "critical",
+    "timestamp": "2026-04-21T09:00:00",
+    "location": "Bhubaneswar & Coastal Odisha",
+    "active": true
+  },
+  {
+    "id": "a7",
+    "type": "accident",
+    "title": "Fire Incident - Mancheswar",
+    "message": "Minor fire reported at a warehouse in Mancheswar Industrial Estate. Fire brigade on site. No casualties reported.",
+    "severity": "warning",
+    "timestamp": "2026-04-21T15:20:00",
+    "location": "Mancheswar Industrial Estate",
+    "active": true
+  },
+  {
+    "id": "a8",
+    "type": "announcement",
+    "title": "Free Health Camp - AIIMS",
+    "message": "AIIMS Bhubaneswar organizing a free health checkup camp this weekend. Open to all citizens. No prior registration needed.",
+    "severity": "info",
+    "timestamp": "2026-04-21T10:00:00",
+    "location": "AIIMS Bhubaneswar",
+    "active": true
+  },
+  {
+    "id": "a9",
+    "type": "roadClosure",
+    "title": "Diversion at Vani Vihar Square",
+    "message": "Due to flyover construction, traffic at Vani Vihar Square is diverted via Acharya Vihar. Follow signage on ground.",
+    "severity": "warning",
+    "timestamp": "2026-04-21T07:00:00",
+    "location": "Vani Vihar Square",
+    "active": true
+  },
+  {
+    "id": "a10",
+    "type": "powerOutage",
+    "title": "Unscheduled Power Cut - Patia",
+    "message": "Unexpected power failure in Patia and KIIT area due to transformer fault. CESU team dispatched. Restoration expected in 3 hours.",
+    "severity": "warning",
+    "timestamp": "2026-04-21T17:30:00",
+    "location": "Patia, KIIT Area",
+    "active": true
+  },
+  {
+    "id": "a11",
+    "type": "announcement",
+    "title": "Water Supply Disruption Notice",
+    "message": "Water supply to Chandrasekharpur area will be disrupted on 23rd April due to pipeline repair work by PHEO.",
+    "severity": "info",
+    "timestamp": "2026-04-21T11:00:00",
+    "location": "Chandrasekharpur",
+    "active": true
+  },
+  {
+    "id": "a12",
+    "type": "flood",
+    "title": "Drain Overflow - Nayapalli",
+    "message": "Overflowing drain near Nayapalli temple road causing minor flooding. BMC crew deployed for clearing. Avoid low-lying stretches.",
+    "severity": "warning",
+    "timestamp": "2026-04-21T13:15:00",
+    "location": "Nayapalli",
+    "active": true
+  }
+]

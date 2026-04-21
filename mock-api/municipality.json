@@ -1,0 +1,62 @@
+[
+  {
+    "id": "m1",
+    "name": "BMC Head Office",
+    "lat": 20.2676,
+    "lng": 85.8415,
+    "address": "BMC Bhawani Mall, Sahid Nagar, Bhubaneswar, 751007",
+    "phone": "+91-674-2432100",
+    "services": ["Property Tax", "Building Permits", "Trade Licenses", "Birth/Death Certificates", "Waste Management"],
+    "status": "open",
+    "rating": 3.6,
+    "image": "assets/images/m1.jpg"
+  },
+  {
+    "id": "m2",
+    "name": "BMC North Zone Office",
+    "lat": 20.3200,
+    "lng": 85.8250,
+    "address": "Chandrasekharpur, Bhubaneswar, 751016",
+    "phone": "+91-674-2432201",
+    "services": ["Water Supply Complaints", "Drainage", "Street Lights", "Sanitation"],
+    "status": "open",
+    "rating": 3.4,
+    "image": "assets/images/m1.jpg"
+  },
+  {
+    "id": "m3",
+    "name": "BMC South-East Zone Office",
+    "lat": 20.2550,
+    "lng": 85.8400,
+    "address": "Old Town, Bhubaneswar, 751002",
+    "phone": "+91-674-2432202",
+    "services": ["Heritage Conservation", "Public Works", "Road Maintenance", "Park Maintenance"],
+    "status": "open",
+    "rating": 3.5,
+    "image": "assets/images/m1.jpg"
+  },
+  {
+    "id": "m4",
+    "name": "BMC South-West Zone Office",
+    "lat": 20.2600,
+    "lng": 85.7900,
+    "address": "Khandagiri, Bhubaneswar, 751030",
+    "phone": "+91-674-2432203",
+    "services": ["Construction Permits", "Encroachment Removal", "Solid Waste", "Mosquito Control"],
+    "status": "closed",
+    "rating": 3.2,
+    "image": "assets/images/m1.jpg"
+  },
+  {
+    "id": "m5",
+    "name": "Odisha State Secretariat (Lok Seva Bhawan)",
+    "lat": 20.2677,
+    "lng": 85.8375,
+    "address": "Unit-5, Sachivalaya Marg, Bhubaneswar, 751001",
+    "phone": "+91-674-2536500",
+    "services": ["Government Services", "Public Grievances", "RTI Requests", "Administrative Services"],
+    "status": "open",
+    "rating": 3.8,
+    "image": "assets/images/m1.jpg"
+  }
+]
