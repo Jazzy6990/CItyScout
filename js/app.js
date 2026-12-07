@@ -1,12 +1,14 @@
 // app.js — Entry point: orchestrates all modules
 
 import { initMap, toggleCategory, invalidateMapSize } from './map.js';
-import { loadServices, renderAllCards } from './services.js';
+import { loadServices, refreshCards } from './services.js';
 import { initAlerts } from './alerts.js';
 import { initSOS } from './sos.js';
 import { startEngine } from './engine.js';
 import { save, load } from './storage.js';
 import { $, $$, showToast } from './ui.js';
+
+const CATEGORIES = ['hospital', 'police', 'firestation', 'municipality', 'court'];
 
 document.addEventListener('DOMContentLoaded', async () => {
   // 1. Initialize map
@@ -18,19 +20,19 @@ document.addEventListener('DOMContentLoaded', async () => {
   // 3. Initialize alert ticker
   await initAlerts();
 
-  // 4. Initialize SOS system
+  // 4. Initialize SOS system (demo simulation)
   initSOS();
 
-  // 5. Start simulation engine
-  startEngine();
-
-  // 6. Restore filters from localStorage
+  // 5. Restore saved filters, then sync map markers + cards with them
   restoreFilters();
+  applyFilters();
 
-  // 7. Bind UI interactions
+  // 6. Bind UI interactions
   bindFilterButtons();
   bindSearch();
-  bindMobileMenu();
+
+  // 7. Start simulation engine
+  startEngine();
 
   // 8. Fix map rendering after layout
   invalidateMapSize();
@@ -38,79 +40,55 @@ document.addEventListener('DOMContentLoaded', async () => {
   showToast('CityScout Dashboard loaded', 'success', 3000);
 });
 
-// Filter buttons
+// Categories currently selected in the filter bar ('all' is not a category)
+function getActiveCategories() {
+  return $$('.filter-btn.active').map(b => b.dataset.category).filter(c => c !== 'all');
+}
+
+// Show/hide map layers and re-render the cards for the current selection
+function applyFilters() {
+  const active = getActiveCategories();
+  CATEGORIES.forEach(c => toggleCategory(c, active.length === 0 || active.includes(c)));
+  refreshCards();
+}
+
 function bindFilterButtons() {
   const btns = $$('.filter-btn');
+  const allBtn = $('.filter-btn[data-category="all"]');
+
   btns.forEach(btn => {
     btn.addEventListener('click', () => {
-      const cat = btn.dataset.category;
-      const isAll = cat === 'all';
-
-      // Toggle active state
-      if (isAll) {
+      if (btn.dataset.category === 'all') {
         btns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        // Show all categories on map
-        ['hospital', 'police', 'firestation', 'municipality', 'court'].forEach(c => toggleCategory(c, true));
-        renderAllCards(null, getSearchQuery());
       } else {
-        // Remove 'all' active, toggle this one
-        const allBtn = $('.filter-btn[data-category="all"]');
         if (allBtn) allBtn.classList.remove('active');
-
         btn.classList.toggle('active');
-
-        // Determine which categories are active
-        const activeFilters = $$('.filter-btn.active').map(b => b.dataset.category).filter(c => c !== 'all');
-
-        if (activeFilters.length === 0) {
-          // None active → show all
-          if (allBtn) allBtn.classList.add('active');
-          ['hospital', 'police', 'firestation', 'municipality', 'court'].forEach(c => toggleCategory(c, true));
-          renderAllCards(null, getSearchQuery());
-        } else {
-          // Show only active
-          ['hospital', 'police', 'firestation', 'municipality', 'court'].forEach(c => {
-            toggleCategory(c, activeFilters.includes(c));
-          });
-          // Render cards for active filters
-          const grid = $('#services-grid');
-          if (grid) {
-            grid.innerHTML = '';
-            activeFilters.forEach(f => {
-              renderAllCards(f, getSearchQuery());
-            });
-          }
-        }
+        // Nothing selected -> fall back to "All Services"
+        if (getActiveCategories().length === 0 && allBtn) allBtn.classList.add('active');
       }
 
-      // Save filter state
-      const activeState = $$('.filter-btn.active').map(b => b.dataset.category);
-      save('active_filters', activeState);
+      applyFilters();
+      save('active_filters', $$('.filter-btn.active').map(b => b.dataset.category));
     });
   });
 }
 
 function restoreFilters() {
-  const savedFilters = load('active_filters');
-  if (savedFilters && savedFilters.length > 0) {
-    const btns = $$('.filter-btn');
-    btns.forEach(b => b.classList.remove('active'));
-    savedFilters.forEach(cat => {
-      const btn = $(`.filter-btn[data-category="${cat}"]`);
-      if (btn) btn.classList.add('active');
-    });
+  const saved = load('active_filters');
+  if (!Array.isArray(saved) || saved.length === 0) return;
 
-    // Apply filter visibility
-    if (!savedFilters.includes('all')) {
-      ['hospital', 'police', 'firestation', 'municipality', 'court'].forEach(c => {
-        toggleCategory(c, savedFilters.includes(c));
-      });
-    }
-  }
+  const valid = saved.filter(c => CATEGORIES.includes(c));
+  $$('.filter-btn').forEach(b => b.classList.remove('active'));
+
+  const toActivate = valid.length > 0 ? valid : ['all'];
+  toActivate.forEach(cat => {
+    const btn = $(`.filter-btn[data-category="${cat}"]`);
+    if (btn) btn.classList.add('active');
+  });
 }
 
-// Search
+// Search (debounced)
 function bindSearch() {
   const input = $('#dashboard-search');
   if (!input) return;
@@ -118,27 +96,6 @@ function bindSearch() {
   let debounce = null;
   input.addEventListener('input', () => {
     clearTimeout(debounce);
-    debounce = setTimeout(() => {
-      const query = input.value.trim();
-      const activeFilters = $$('.filter-btn.active').map(b => b.dataset.category).filter(c => c !== 'all');
-      const filter = activeFilters.length > 0 && !activeFilters.includes('all') ? activeFilters[0] : null;
-      renderAllCards(filter, query);
-    }, 300);
+    debounce = setTimeout(refreshCards, 300);
   });
-}
-
-function getSearchQuery() {
-  const input = $('#dashboard-search');
-  return input ? input.value.trim() : '';
-}
-
-// Mobile hamburger
-function bindMobileMenu() {
-  const toggle = $('#mobile-menu-toggle');
-  const nav = $('#main-nav');
-  if (toggle && nav) {
-    toggle.addEventListener('click', () => {
-      nav.classList.toggle('nav-open');
-    });
-  }
 }

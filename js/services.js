@@ -1,7 +1,7 @@
 // services.js — Service data loading, distance calc, and card rendering
 
 import { fetchHospitals, fetchPolice, fetchFirestations, fetchMunicipality, fetchCourts } from './api.js';
-import { $, createElement, statusBadge, formatDistance, haversine, createLoadingSkeleton } from './ui.js';
+import { $, $$, createElement, statusBadge, formatDistance, haversine, createLoadingSkeleton } from './ui.js';
 import { flyToMarker, plotServices, getUserLocation } from './map.js';
 import { save, load } from './storage.js';
 
@@ -52,7 +52,8 @@ export function renderAllCards(filter = null, searchQuery = '') {
   if (!grid) return;
   grid.innerHTML = '';
 
-  const categories = filter ? [filter] : Object.keys(serviceData);
+  // filter can be null (everything), one category, or an array of categories
+  const categories = Array.isArray(filter) ? filter : filter ? [filter] : Object.keys(serviceData);
   let hasCards = false;
 
   categories.forEach(cat => {
@@ -118,7 +119,7 @@ function createServiceCard(item, category) {
       </div>
       ${metaHTML}
       <div class="card-actions">
-        <a href="tel:${item.phone}" class="card-btn card-btn-call" title="Call">
+        <a href="tel:${item.phone}" class="card-btn card-btn-call" onclick="event.stopPropagation()" title="Call">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           Call
         </a>
@@ -131,18 +132,24 @@ function createServiceCard(item, category) {
   `;
 
   // Handle the map button
-  setTimeout(() => {
-    const mapBtn = card.querySelector('[data-fly]');
-    if (mapBtn) {
-      mapBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        flyToMarker(item.id);
-        document.getElementById('city-map').scrollIntoView({ behavior: 'smooth' });
-      });
-    }
-  }, 0);
+  const mapBtn = card.querySelector('[data-fly]');
+  if (mapBtn) {
+    mapBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      flyToMarker(item.id);
+      document.getElementById('city-map').scrollIntoView({ behavior: 'smooth' });
+    });
+  }
 
   return card;
+}
+
+// Re-render cards using whatever the filter buttons + search box currently say.
+// Used by app.js (on user actions) and engine.js (on every simulation tick).
+export function refreshCards() {
+  const active = $$('.filter-btn.active').map(b => b.dataset.category).filter(c => c !== 'all');
+  const input = $('#dashboard-search');
+  renderAllCards(active.length ? active : null, input ? input.value.trim() : '');
 }
 
 export function getServiceData() {

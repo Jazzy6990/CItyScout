@@ -31,8 +31,17 @@ export function initSOS() {
   // Restore last request
   const lastReq = load('last_sos');
   if (lastReq && lastReq.status !== 'arrived') {
-    activeRequest = lastReq;
-    showTrackingView();
+    // Account for time that passed while the page was closed
+    const elapsed = lastReq._savedAt ? Math.floor((Date.now() - lastReq._savedAt) / 1000) : 0;
+    lastReq.etaSeconds = Math.max(0, lastReq.etaSeconds - elapsed);
+    if (lastReq.etaSeconds > 0) {
+      activeRequest = lastReq;
+      updateSOSBadge();
+      startCountdown();   // resume quietly: the modal only opens when the user taps SOS
+    } else {
+      lastReq.status = 'arrived';
+      save('last_sos', lastReq);
+    }
   }
 }
 
@@ -60,6 +69,7 @@ function openSOSModal() {
           </button>
         `).join('')}
       </div>
+      ${DEMO_NOTE}
       <button class="sos-cancel" id="sos-cancel">Cancel</button>
     </div>
   `;
@@ -92,8 +102,9 @@ function selectType(type) {
           ${new Date().toLocaleTimeString()}
         </div>
       </div>
+      ${DEMO_NOTE}
       <div class="sos-actions">
-        <button class="sos-submit" id="sos-submit">Send SOS Now</button>
+        <button class="sos-submit" id="sos-submit">Send Demo SOS</button>
         <button class="sos-cancel" id="sos-back">Go Back</button>
       </div>
     </div>
@@ -117,9 +128,9 @@ async function submitSOSRequest(type) {
     const response = await submitSOS({ type, location: loc, timestamp: Date.now() });
     activeRequest = response;
     activeRequest._statusIndex = 0;
-    save('last_sos', activeRequest);
+    persist();
     showTrackingView();
-    showToast(`SOS Sent! ${response.assignedUnit} dispatched.`, 'warning', 6000);
+    showToast(`Demo SOS sent (simulation): ${response.assignedUnit} assigned.`, 'warning', 6000);
   } catch (e) {
     modal.innerHTML = `
       <div class="sos-step">
@@ -165,6 +176,7 @@ function showTrackingView() {
         <span class="sos-eta-label">Estimated Arrival</span>
         <span class="sos-eta-time" id="sos-eta-countdown">${formatETA(activeRequest.etaSeconds)}</span>
       </div>
+      ${DEMO_NOTE}
       <button class="sos-cancel" id="sos-minimize">Minimize</button>
     </div>
   `;
@@ -212,12 +224,12 @@ function startCountdown() {
     // Update SOS button badge
     updateSOSBadge();
 
-    save('last_sos', activeRequest);
+    persist();
 
     if (activeRequest.etaSeconds <= 0) {
       activeRequest.status = 'arrived';
       activeRequest._statusIndex = 3;
-      save('last_sos', activeRequest);
+      persist();
       clearInterval(countdownInterval);
       showToast('Emergency unit has arrived at your location!', 'success', 8000);
       updateSOSBadge();
@@ -246,6 +258,13 @@ function formatETA(seconds) {
   const s = seconds % 60;
   return `${m}:${s.toString().padStart(2, '0')}`;
 }
+
+// Save the active request together with a timestamp, so the ETA can be resumed correctly
+function persist() {
+  if (activeRequest) save('last_sos', { ...activeRequest, _savedAt: Date.now() });
+}
+
+const DEMO_NOTE = '<p class="sos-demo-note">Demo simulation only. No real emergency service is contacted. In a real emergency, call 112.</p>';
 
 export function getActiveRequest() {
   return activeRequest;

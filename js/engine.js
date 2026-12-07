@@ -1,8 +1,7 @@
 // engine.js — City state simulation engine
 
-import { getServiceData, updateServiceItem, renderAllCards } from './services.js';
+import { getServiceData, refreshCards } from './services.js';
 import { addAlert } from './alerts.js';
-import { plotServices } from './map.js';
 
 let engineInterval = null;
 let tickCount = 0;
@@ -63,7 +62,8 @@ function simulateTick() {
   if (data.police) {
     data.police.forEach(p => {
       if (Math.random() > 0.8) {
-        p.activePatrols = Math.max(1, Math.min(p.officerCount / 3, p.activePatrols + (Math.random() > 0.5 ? 1 : -1)));
+        const maxPatrols = Math.max(1, Math.floor(p.officerCount / 3));
+        p.activePatrols = Math.max(1, Math.min(maxPatrols, p.activePatrols + (Math.random() > 0.5 ? 1 : -1)));
       }
     });
   }
@@ -82,10 +82,8 @@ function simulateTick() {
   // Notify listeners
   emit('tick', { tickCount, data });
 
-  // Re-render cards (subtle update)
-  renderAllCards(
-    document.querySelector('.filter-btn.active')?.dataset?.category || null
-  );
+  // Re-render cards, respecting the current filters and search text
+  refreshCards();
 }
 
 export function onStateChange(callback) {

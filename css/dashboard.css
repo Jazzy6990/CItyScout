@@ -477,10 +477,17 @@ body {
   #sos-btn { bottom:20px; right:20px; width:60px; height:60px; }
   #toast-container { bottom:90px; right:16px; left:16px; }
   .toast { max-width:100%; }
-  #mobile-menu-toggle { display:block; }
   .main-header { padding:12px 16px; }
 }
 @media(max-width:480px) {
-  .header-search { display:none; }
+  .header-search input { width:100px; }
+  .header-brand h1 { font-size:1.1rem; }
   .detail-stats { grid-template-columns:repeat(2,1fr); }
+}
+
+/* ===== DEMO NOTICE (SOS) ===== */
+.sos-demo-note {
+  margin:12px 0; padding:10px 12px;
+  background:rgba(245,158,11,0.15); border-left:3px solid #F59E0B;
+  border-radius:8px; color:#FBBF24; font-size:0.8rem; line-height:1.4;
 }

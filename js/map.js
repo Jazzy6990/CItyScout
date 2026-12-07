@@ -1,6 +1,6 @@
 // map.js — Interactive map using Leaflet.js (OpenStreetMap tiles, free, no API key)
 
-import { $, showDetailPanel, statusBadge, formatDistance } from './ui.js';
+import { showDetailPanel, hideDetailPanel, statusBadge } from './ui.js';
 
 let map = null;
 let markerLayers = {};
@@ -50,7 +50,7 @@ export function initMap() {
   });
   L.marker([USER_LOCATION.lat, USER_LOCATION.lng], { icon: userIcon })
     .addTo(map)
-    .bindPopup('<strong>Your Location</strong><br>Bhubaneswar City Center');
+    .bindPopup('<strong>Demo location</strong><br>Bhubaneswar city center');
 
   // Initialize layer groups for each category
   Object.keys(CATEGORY_STYLES).forEach(cat => {
@@ -231,22 +231,6 @@ function openServiceDetail(item, category) {
   detailHTML += `</div>`;
 
   showDetailPanel(detailHTML);
-  setTimeout(() => {
-    const closeBtn = document.getElementById('detail-close-btn');
-    if (closeBtn) {
-      closeBtn.addEventListener('click', () => {
-        const { hideDetailPanel } = await_import_workaround();
-        $('#detail-panel').classList.remove('open');
-        document.body.classList.remove('panel-open');
-      });
-    }
-  }, 50);
-}
-
-// Workaround since we can't dynamically import inside event listener easily
-function await_import_workaround() {
-  return { hideDetailPanel: () => {
-    const panel = document.querySelector('#detail-panel');
-    if (panel) { panel.classList.remove('open'); document.body.classList.remove('panel-open'); }
-  }};
+  const closeBtn = document.getElementById('detail-close-btn');
+  if (closeBtn) closeBtn.addEventListener('click', hideDetailPanel);
 }
