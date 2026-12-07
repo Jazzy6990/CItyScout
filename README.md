@@ -6,9 +6,7 @@ A simulation-driven civic dashboard built with **vanilla JavaScript, HTML and CS
 
 *2nd place, Xensis project fair / ideathon.*
 
-<!-- Add screenshots to docs/ and uncomment:
 ![Dashboard](docs/dashboard.png)
--->
 
 ## Features
 - Interactive Leaflet map (OpenStreetMap tiles, no API key needed) with category markers
